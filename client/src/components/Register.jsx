@@ -1,6 +1,6 @@
-import React, {useState} from 'react'
-import {useNavigate} from "react-router-dom";
-import axios from "axios";
+import React, { useState } from 'react'
+import { useNavigate } from "react-router-dom";
+import API from "../api/API.jsx";
 
 export default function Register() {
     const navigate = useNavigate();
@@ -18,7 +18,7 @@ export default function Register() {
         console.log(formData)
 
 
-        axios.post("http://localhost:2000/auth/register", formData).then((res) => {
+        API.post("/auth/register", formData).then((res) => {
             console.log(res)
             if (res.status === 201) {
                 alert("Register Successful")
@@ -48,32 +48,32 @@ export default function Register() {
                     </div>
                     <div className="mb-3">
                         <label htmlFor="name"
-                               className="form-label">Name</label>
+                            className="form-label">Name</label>
                         <input className="form-control" type="text" id="name"
-                               name="name" placeholder="Name"
-                               onChange={handleChange}/>
+                            name="name" placeholder="Name"
+                            onChange={handleChange} />
                     </div>
                     <div className="mb-3">
                         <label htmlFor="email"
-                               className="form-label">Email</label>
+                            className="form-label">Email</label>
                         <input className="form-control" type="email" id="email"
-                               name="email" placeholder="Email"
-                               onChange={handleChange}/>
+                            name="email" placeholder="Email"
+                            onChange={handleChange} />
                     </div>
                     <div className="mb-3">
                         <label htmlFor="password"
-                               className="form-label">Password</label>
+                            className="form-label">Password</label>
                         <input className="form-control" type="password"
-                               id="password"
-                               name="password" placeholder="Password"
-                               onChange={handleChange}/>
+                            id="password"
+                            name="password" placeholder="Password"
+                            onChange={handleChange} />
                     </div>
                     <div className="mb-3">
                         <label htmlFor="mobile"
-                               className="form-label">Mobile</label>
+                            className="form-label">Mobile</label>
                         <input className="form-control" type="text" id="mobile"
-                               name="mobile" placeholder="Mobile"
-                               onChange={handleChange}/>
+                            name="mobile" placeholder="Mobile"
+                            onChange={handleChange} />
                     </div>
                     <div className="mb-3">
                         <button className="btn btn-success">Submit</button>

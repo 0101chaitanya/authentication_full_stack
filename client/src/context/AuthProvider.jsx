@@ -1,9 +1,9 @@
-import {useEffect, useState} from "react";
-import {useNavigate} from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../api/./API.jsx";
 import AuthContext from "./AuthContext.jsx";
 
-const AuthProvider = ({children}) => {
+const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
@@ -12,7 +12,11 @@ const AuthProvider = ({children}) => {
         try {
             await API.post("/auth/refresh-token").then(res => {
                 console.log(res.data);
-                setUser(res.data);
+                // response contains { accessToken, user }
+                if (res.data?.accessToken) {
+                    localStorage.setItem("token", res.data.accessToken);
+                }
+                setUser(res.data?.user ?? null);
             })
         } catch (err) {
             console.log(`Error from auth Context file: ${err}`);
@@ -41,7 +45,7 @@ const AuthProvider = ({children}) => {
         navigate("/dashboard");
     }
     return (<div>
-        <AuthContext.Provider value={{user, loading, loginUser, logoutUser}}>
+        <AuthContext.Provider value={{ user, loading, loginUser, logoutUser }}>
             {children}
         </AuthContext.Provider>
     </div>)

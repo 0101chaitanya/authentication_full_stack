@@ -1,10 +1,10 @@
-import React, {useContext, useState} from 'react'
-import {useNavigate} from "react-router-dom";
+import React, { useContext, useState } from 'react'
+import { useNavigate } from "react-router-dom";
 import AuthContext from "../context/AuthContext.jsx";
-import axios from "axios";
+import API from "../api/API.jsx";
 
 export default function Login() {
-    const {loginUser} = useContext(AuthContext);
+    const { loginUser } = useContext(AuthContext);
     const [loginFormData, setLoginFormData] = useState({
         email: "", password: ""
     });
@@ -12,14 +12,9 @@ export default function Login() {
 
     function handleLogin(e) {
         e.preventDefault();
-        axios.post("http://localhost:2000/auth/login", loginFormData, {
-            //  withCredentials: true
-        }).then(res => {
+        API.post("/auth/login", loginFormData).then(res => {
             if (res.status === 200) {
                 alert("Login Successful");
-                // localStorage.setItem("token", res.data.token);
-                // navigate("/");
-
                 loginUser(res.data);
             }
         }).catch(error => {
@@ -44,18 +39,18 @@ export default function Login() {
                     </div>
                     <div className="mb-3">
                         <label htmlFor="email"
-                               className="form-label">Email</label>
+                            className="form-label">Email</label>
                         <input className="form-control" type="email" id="email"
-                               name="email" placeholder="Email"
-                               onChange={handleChange}/>
+                            name="email" placeholder="Email"
+                            onChange={handleChange} />
                     </div>
                     <div className="mb-3">
                         <label htmlFor="password"
-                               className="form-label">Password</label>
+                            className="form-label">Password</label>
                         <input className="form-control" type="password"
-                               id="password"
-                               name="password" placeholder="Password"
-                               onChange={handleChange}/>
+                            id="password"
+                            name="password" placeholder="Password"
+                            onChange={handleChange} />
                     </div>
                     <div className="mb-3">
                         <button className="btn btn-success">Submit</button>
