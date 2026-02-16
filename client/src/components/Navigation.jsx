@@ -6,7 +6,11 @@ export default function Navigation() {
     const { user, logoutUser } = useContext(AuthContext);
     return (<nav className="navbar navbar-expand-lg bg-body-tertiary">
         <div className="container-fluid">
-            <Link className="navbar-brand" to="/">Home</Link>
+            {user ?
+                <Link className="nav-link"
+                    to="/dashboard">Dashboard</Link>
+                : <Link className="navbar-brand" to="/">Home</Link>}
+
             <button className="navbar-toggler" type="button"
                 data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false"
@@ -37,10 +41,7 @@ export default function Navigation() {
                                     </button>
                                 </li>
 
-                                <li className="nav-item">
-                                    <Link className="nav-link"
-                                        to="/dashboard">Dashboard</Link>
-                                </li>
+
                             </>
                         )
                     }
